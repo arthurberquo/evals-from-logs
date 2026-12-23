@@ -1,0 +1,33 @@
+[project]
+name = "evals-from-logs"
+version = "0.1.0"
+description = "Build a test set from production logs and block releases that break it"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=1.4.0",
+    "fastembed>=0.4",
+    "numpy>=2.0",
+    "pydantic>=2.13",
+    "python-dotenv>=1.2",
+    "scikit-learn>=1.6",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.0", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evals_from_logs"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
