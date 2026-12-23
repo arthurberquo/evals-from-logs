@@ -1,0 +1,17 @@
+{
+  "trials": 40,
+  "summary": {
+    "Random sample": {
+      "covered": 0.5392857142857143,
+      "rare": 0.3598837209302325,
+      "caught": 0.6,
+      "false_alarm": 0.1
+    },
+    "Clustered selection": {
+      "covered": 0.6584415584415584,
+      "rare": 0.4767441860465116,
+      "caught": 0.675,
+      "false_alarm": 0.0
+    }
+  }
+}
