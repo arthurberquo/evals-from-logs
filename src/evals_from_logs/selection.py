@@ -29,7 +29,14 @@ def allocate_budget(sizes: Sequence[int], budget: int) -> list[int]:
 
     Example: sizes [90, 9, 1] and budget 5 give [3, 1, 1].
     """
-    raise NotImplementedError("allocate_budget, in src/evals_from_logs/selection.py")
+    cases = [0] * len(sizes)
+    largest_first = sorted(range(len(sizes)), key=lambda i: (-sizes[i], i))
+    for i in largest_first[:budget]:
+        cases[i] = min(1, sizes[i])
+    for _ in range(min(budget, sum(sizes)) - sum(cases)):
+        open_clusters = [i for i in range(len(sizes)) if cases[i] < sizes[i]]
+        cases[max(open_clusters, key=lambda i: sizes[i] / cases[i])] += 1
+    return cases
 
 
 def spread(vectors: np.ndarray, center: np.ndarray, count: int) -> list[int]:

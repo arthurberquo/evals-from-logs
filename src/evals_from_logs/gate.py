@@ -1,5 +1,6 @@
 """Compare two versions on the same cases and decide whether the new one may ship."""
 
+import math
 from collections.abc import Mapping
 from dataclasses import dataclass
 
@@ -19,9 +20,10 @@ def sign_test(regressions: int, fixes: int) -> float:
     those n = regressions + fixes cases would be a fair coin. Return P(X >= regressions)
     for X ~ Binomial(n, 0.5). With n = 0 there is no evidence, so return 1.0.
 
-    `math.comb` is enough. Examples: (5, 0) gives 1/32, and (3, 3) gives 42/64.
+    Examples: (5, 0) gives 1/32, and (3, 3) gives 42/64.
     """
-    raise NotImplementedError("sign_test, in src/evals_from_logs/gate.py")
+    n = regressions + fixes
+    return sum(math.comb(n, k) for k in range(regressions, n + 1)) / 2**n
 
 
 def compare(
