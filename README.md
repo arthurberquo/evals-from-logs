@@ -1,10 +1,16 @@
 # Evals from Logs
 
 Build a small test set from production logs, then use it to block releases that break
-something. Clustering makes sure the rare questions get in too.
+something. Clustering gives rare questions a better chance to get in.
+
+With the same 100 cases, the clustered set covers more topics and never blocked a harmless
+release. It caught only a few more broken ones, so 100 cases are still few for 77 topics.
 
 <!-- selection:start -->
-_Not measured yet. Run `uv run python -m evaluation.selection` to fill this table._
+| 100 test cases chosen by | Topics covered | Rare topics covered | Broken releases blocked | Harmless releases blocked |
+|---|---|---|---|---|
+| Random sample | 54% | 36% | 24 of 40 | 4 of 40 |
+| Clustered selection | 66% | 48% | 27 of 40 | 0 of 40 |
 <!-- selection:end -->
 
 ## How it works
